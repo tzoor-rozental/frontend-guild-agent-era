@@ -1,0 +1,12 @@
+<section id="ui-in-ai-build" data-transition="fade">
+<p class="eyebrow">06 · UI in the AI</p>
+<h2>What the guild builds for it</h2>
+<div class="grid g2">
+<div class="card in" style="--i:0"><p class="tag">TEMPLATE</p><h3 class="ct">MCP App template</h3><p class="cb">Nx generator: server, tools and widget bundle that meet host rules (single file, CSP, size budget), plus a local host simulator.</p></div>
+<div class="card in" style="--i:1"><p class="tag">WITH DS TEAM</p><h3 class="ct">Embedded design system</h3><p class="cb">Compact density, no app chrome, inline, fullscreen and picture-in-picture modes. Host theme mapped onto our tokens.</p></div>
+<div class="card in" style="--i:2"><p class="tag">STANDARD</p><h3 class="ct">Tool &amp; widget contracts</h3><p class="cb">Tool descriptions are UX for the model. Naming, schemas, error shapes, model vs. UI content, widget state back to the model.</p></div>
+<div class="card in" style="--i:3"><p class="tag">CI</p><h3 class="ct">Gates for widgets</h3><p class="cb">Schema contract tests, tool-selection evals, visual regression across host themes, bundle, CSP and secret checks.</p></div>
+</div>
+<p class="strip"><b>Open decision:</b> widget framework. Full React or Angular in an iframe costs bundle size; lightweight builds or DS web components may be the better default.</p>
+<aside>Concretely, four things. An MCP App template — an Nx generator that scaffolds the server, tools and widget, already compliant with host constraints, with a local simulator so devs see what the host sees. An embedded mode of the design system, built by the DS team and integrated by us. A tool and widget contract standard — tool descriptions are effectively UX for the model. And CI gates for widgets. One open decision I want an RFC on: which framework widgets use. Full Angular in a small iframe is heavy.</aside>
+</section>

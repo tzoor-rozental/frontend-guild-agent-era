@@ -1,0 +1,418 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frontend in the agent era</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+html,body{margin:0;background:#2b2f38}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+.frame{width:min(96vw,1280px);aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.frame>section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+aside{display:none}
+body { font-family: 'Inter', Arial, sans-serif; }
+
+section {
+  padding: 128px 128px 160px;
+  box-sizing: border-box;
+  background: #F6F5F1;
+  color: #121826;
+  font-family: 'Inter', Arial, sans-serif;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #6B7280;
+}
+section.dark { background: #121826; color: #F6F5F1; }
+section.dark::after { color: #8C95A8; }
+section.accent { background: #3355E0; color: #F6F5F1; }
+section.accent::after { color: #DCE3FF; }
+
+/* Headings & text */
+.eyebrow {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #3355E0;
+  margin: 0 0 20px;
+}
+.dark .eyebrow { color: #9DB0FF; }
+.accent .eyebrow { color: #DCE3FF; }
+
+h1 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 112px;
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin: 0;
+}
+h2 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -1px;
+  margin: 0;
+}
+.lede {
+  font-size: 28px;
+  line-height: 1.4;
+  color: #4A5160;
+  margin: 24px 0 0;
+  max-width: 1400px;
+}
+.dark .lede { color: #B9C1D3; }
+.accent .lede { color: #E6EBFF; }
+
+.big {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #3355E0;
+  margin: 48px 0 0;
+}
+
+/* Cover */
+.cover { display: flex; flex-direction: column; justify-content: center; }
+.cover::after { content: none; }
+.cover .lede { max-width: 1100px; margin-top: 40px; }
+.byline {
+  position: absolute;
+  left: 128px;
+  bottom: 96px;
+  width: 1200px;
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #8C95A8;
+}
+
+/* Card grids */
+.grid { display: grid; gap: 32px; margin-top: 48px; }
+.g4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.card {
+  background: #FDFCF9;
+  border: 2px solid #DEDBD2;
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dark .card { background: #1B2233; border-color: #2C3549; }
+.card.hl { border-color: #3355E0; }
+.tag {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #3355E0;
+  margin: 0;
+}
+.dark .tag { color: #9DB0FF; }
+.ct {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+.cb {
+  font-size: 24px;
+  line-height: 1.35;
+  color: #4A5160;
+  margin: 0;
+}
+.dark .cb { color: #B9C1D3; }
+
+.ul {
+  margin: 0;
+  padding-left: 30px;
+  font-size: 24px;
+  line-height: 1.35;
+  color: #4A5160;
+}
+.ul li { margin-bottom: 8px; }
+
+/* Numbered rows */
+.rows { margin-top: 40px; display: flex; flex-direction: column; }
+.row {
+  display: grid;
+  grid-template-columns: 96px 560px 1fr;
+  align-items: center;
+  padding: 22px 0;
+  border-top: 2px solid #DEDBD2;
+}
+.dark .row { border-top-color: #2C3549; }
+.accent .row { border-top-color: #5C78EA; }
+.rn {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  color: #3355E0;
+  margin: 0;
+}
+.dark .rn { color: #9DB0FF; }
+.accent .rn { color: #DCE3FF; }
+.rt {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+.rd { font-size: 24px; line-height: 1.35; color: #4A5160; margin: 0; }
+.dark .rd { color: #B9C1D3; }
+.accent .rd { color: #E6EBFF; }
+
+/* Pills & strips */
+.chips { display: flex; flex-wrap: wrap; gap: 16px; }
+.chip {
+  background: #E7EBFA;
+  color: #121826;
+  font-size: 24px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  margin: 0;
+}
+.strip {
+  background: #E7EBFA;
+  color: #121826;
+  font-size: 24px;
+  line-height: 1.35;
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin: 32px 0 0;
+}
+.dark .strip { background: #1B2233; color: #F6F5F1; }
+.note {
+  font-size: 24px;
+  color: #6B7280;
+  margin: 24px 0 0;
+}
+
+/* Tables */
+.tbl {
+  width: 100%;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  color: #121826;
+  margin-top: 40px;
+}
+.tbl th { text-align: left; font-weight: 600; }
+
+/* Diagram */
+.box {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 16px;
+  padding: 20px 28px;
+  background: #1B2233;
+  border: 2px solid #2C3549;
+}
+.box.core { background: #3355E0; border-color: #3355E0; }
+.bt {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #F6F5F1;
+  margin: 0;
+}
+.bb { font-size: 24px; line-height: 1.3; color: #B9C1D3; margin: 6px 0 0; }
+.box.core .bb { color: #E6EBFF; }
+x-connector { color: #9DB0FF; border-width: 3px; }
+
+/* Motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+.in { animation: rise 500ms ease-out both; animation-delay: calc(var(--i) * 90ms); }
+
+</style></head><body><div class="wrap">
+<div class="frame"><section id="cover" class="dark cover" data-transition="fade">
+<svg data-alt="decorative" style="position:absolute; right:128px; top:128px; width:360px; height:360px" width="360" height="360" viewBox="0 0 360 360"><rect x="0" y="0" width="160" height="160" rx="20" fill="#3355E0"/><rect x="200" y="0" width="160" height="160" rx="20" fill="none" stroke="#9DB0FF" stroke-width="3"/><rect x="0" y="200" width="160" height="160" rx="20" fill="none" stroke="#9DB0FF" stroke-width="3"/><rect x="200" y="200" width="160" height="160" rx="20" fill="#1B2233" stroke="#2C3549" stroke-width="3"/></svg>
+<p class="eyebrow">Frontend guild · Direction talk</p>
+<h1>Frontend in<br>the agent era</h1>
+<p class="lede">Agents now build our UI, use it, run inside it, and host it. This is where the guild sets direction, and what we do first.</p>
+<p class="byline">[Your name] · Guild lead · [Date]</p>
+<aside>Ten minutes, one message: the agent shift is landing on exactly the things this guild already owns — templates, CI, standards and design system integration. If we set the direction now, the organization follows a coherent path instead of every team inventing its own. I’ll cover four dimensions of the shift, five principles for how we play, what we build in each area, who owns what, and a roadmap. I’ll end with what I need from you.</aside>
+</section></div><div class="frame"><section id="shift" data-transition="fade">
+<p class="eyebrow">01 · The shift</p>
+<h2>Four ways agents change frontend work</h2>
+<p class="lede">Each needs its own standards, owners and tools. All four land on what we already own: templates, CI, standards and design system integration.</p>
+<div class="grid g4">
+<div class="card in" style="--i:0"><p class="tag">BUILD</p><h3 class="ct">Agents write our code</h3><p class="cb">Coding agents generate and change frontend code in our repos, every day.</p></div>
+<div class="card in" style="--i:1"><p class="tag">USE</p><h3 class="ct">Agents operate our apps</h3><p class="cb">Agents drive browsers, or call tools our sites expose, on a user’s behalf.</p></div>
+<div class="card in" style="--i:2"><p class="tag">AI IN UI</p><h3 class="ct">AI ships in our apps</h3><p class="cb">Chat, copilots and generative UI inside our own products.</p></div>
+<div class="card hl in" style="--i:3"><p class="tag">UI IN AI</p><h3 class="ct">Our UI ships in AI hosts</h3><p class="cb">MCP Apps and gen-UI render our product inside Claude, ChatGPT, Copilot and internal agents.</p></div>
+</div>
+<aside>Four distinct things are happening, and it’s worth separating them because each needs different standards and owners. One: agents build — coding agents write our code. Two: agents use — they operate our apps for users. Three: AI in our UI — chat, copilots, generative UI in our products. Four, the one most people miss: UI in the AI — our product rendered inside someone else’s AI host. That last one changes where users meet us. The good news: every one of these lands on templates, CI, standards and design system integration. That’s our remit.</aside>
+</section></div><div class="frame"><section id="principles" class="dark" data-transition="fade">
+<p class="eyebrow">02 · How we play</p>
+<h2>Five operating principles</h2>
+<div class="rows">
+<div class="row in" style="--i:0"><p class="rn">01</p><p class="rt">Tooling over prose</p><p class="rd">Agents follow lint rules, types, generators and CI gates, not wiki pages. Prose only for what tooling can’t express.</p></div>
+<div class="row in" style="--i:1"><p class="rn">02</p><p class="rt">Adapters, not winners</p><p class="rd">Protocols churn every few months. Standardize our own interfaces; keep protocol bindings thin and swappable.</p></div>
+<div class="row in" style="--i:2"><p class="rn">03</p><p class="rt">Pilot before mandate</p><p class="rd">One team, measured, then into the templates.</p></div>
+<div class="row in" style="--i:3"><p class="rn">04</p><p class="rt">AI decisions expire</p><p class="rd">Every AI-related decision record carries a review date. Default: six months.</p></div>
+<div class="row in" style="--i:4"><p class="rn">05</p><p class="rt">Headless core, many surfaces</p><p class="rd">Domain logic once. Web app, MCP App, gen-UI and agent tools are thin adapters on top.</p></div>
+</div>
+<aside>Five principles that guide every RFC in this space. Tooling over prose — we already agreed this; with agents it matters even more, because agents obey lint rules and generators far more reliably than docs. Adapters, not winners — MCP Apps, A2UI, WebMCP are all moving; we standardize our own interfaces and keep the bindings thin. Pilot before mandate. AI decisions expire — every decision record here gets a review date. And headless core, many surfaces — the architectural principle I’ll come back to.</aside>
+</section></div><div class="frame"><section id="build" data-transition="fade">
+<p class="eyebrow">03 · Agents build</p>
+<h2>Make our codebase agent-ready</h2>
+<div class="grid g3">
+<div class="card in" style="--i:0"><h3 class="ct">Agent context in every template</h3><p class="cb">AGENTS.md plus rules per stack: React, Angular, Nx, Node. Owned by the template owners.</p></div>
+<div class="card in" style="--i:1"><h3 class="ct">Generators are the agent’s API</h3><p class="cb">An Nx generator gives agents a deterministic path instead of improvising.</p></div>
+<div class="card in" style="--i:2"><h3 class="ct">Design system served to agents</h3><p class="cb">With the DS team: components, props and tokens over MCP, so agents use the DS.</p></div>
+<div class="card in" style="--i:3"><h3 class="ct">Stricter CI gates</h3><p class="cb">Types, a11y, bundle budgets, DS usage, coverage. More generated code, more pressure.</p></div>
+<div class="card in" style="--i:4"><h3 class="ct">Agent-executable migrations</h3><p class="cb">Tickets carry the codemod or nx migrate command, verification and “done”.</p></div>
+<div class="card in" style="--i:5"><h3 class="ct">Machine-readable decisions</h3><p class="cb">Decision record front matter: status, scope, enforcing tool. Agents read it; we audit.</p></div>
+</div>
+<p class="strip"><b>Measure it:</b> an eval suite of typical tasks (add a form, a route, use component X) run against our templates.</p>
+<aside>This is where we get the most value today. Every template ships agent context, maintained by its owner like any other file. Generators become the agent’s API — if a generator exists, agents use it. With the DS team, we serve components and tokens to agents so they don’t invent markup. CI gates get stricter, because volume goes up. Our migration tickets — which we already planned — get written so an agent can execute them. Decision records get structured front matter. And we measure: a small eval suite tells us, and leadership, how well agents work in our stack.</aside>
+</section></div><div class="frame"><section id="use" data-transition="fade">
+<p class="eyebrow">04 · Agents use</p>
+<h2>Agent experience is a standard</h2>
+<p class="big">Accessibility is agent readability.</p>
+<p class="lede">Agents read the accessibility tree. Our a11y standard now serves two audiences, and gains a second business case.</p>
+<div class="grid g3">
+<div class="card in" style="--i:0"><p class="tag">STANDARD</p><h3 class="ct">Interaction contracts</h3><p class="cb">Semantic HTML, real labels and states, predictable forms, clear errors, no hover-only actions, stable test IDs.</p></div>
+<div class="card in" style="--i:1"><p class="tag">PILOT</p><h3 class="ct">Site-exposed tools</h3><p class="cb">WebMCP-style tools that pages register for in-browser agents. One app, one decision record, with a review date.</p></div>
+<div class="card in" style="--i:2"><p class="tag">WITH SECURITY</p><h3 class="ct">Agent action policy</h3><p class="cb">What agents may do for a user, confirmation for destructive actions, auth and audit trails. We build the patterns.</p></div>
+</div>
+<aside>More and more traffic will be agents driving our apps. The key insight: agents read the accessibility tree. So everything we already demand for accessibility — semantic HTML, labels, roles, states — now serves two audiences. That’s a second business case for a11y. On top: interaction contracts as a standard, a pilot of site-exposed tools like WebMCP in one app, and an agent action policy where Security owns the rules and we own the frontend patterns, like confirmations and audit hooks.</aside>
+</section></div><div class="frame"><section id="ai-in-ui" data-transition="fade">
+<p class="eyebrow">05 · AI in our UI</p>
+<h2>Patterns before products</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:48px">
+<div>
+<p class="tag" style="margin-bottom:20px">AI UX PATTERN LIBRARY · WITH UXI</p>
+<div class="chips">
+<p class="chip">Streaming &amp; partial states</p>
+<p class="chip">Showing uncertainty</p>
+<p class="chip">Citations &amp; sources</p>
+<p class="chip">Human-in-the-loop approval</p>
+<p class="chip">Undo</p>
+<p class="chip">Feedback</p>
+<p class="chip">Error &amp; refusal states</p>
+</div>
+<p class="cb" style="margin-top:28px">Every pattern ships in both React and Angular, built on the design system.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:24px">
+<div class="card in" style="--i:0"><p class="tag">REFERENCE IMPLEMENTATION</p><h3 class="ct">Working code, not docs</h3><p class="cb">A chat and gen-UI example in the React and Angular templates, wired to the org’s AI gateway. Teams copy it.</p></div>
+<div class="card in" style="--i:1"><p class="tag">SECURITY STANDARD</p><h3 class="ct">Model output is untrusted input</h3><p class="cb">Sanitize what we render, sandbox third-party UI, handle prompt injection, keep secrets out of the client.</p></div>
+</div>
+</div>
+<aside>When we ship AI inside our own products, the risk is every team inventing its own chat box and its own way to show a loading model. So patterns come first, co-owned with our UXI designers: streaming, uncertainty, citations, approval, undo, feedback, error and refusal states — in both frameworks. Then a reference implementation in the templates, because teams copy working code. And a security standard: model output is untrusted input, full stop.</aside>
+</section></div><div class="frame"><section id="ui-in-ai" data-transition="fade">
+<p class="eyebrow">06 · UI in the AI</p>
+<h2>Our product, inside someone else’s AI</h2>
+<p class="lede">Users will meet us in Claude, ChatGPT, Copilot and internal agents. Our app becomes tools, plus small UI moments in a conversation.</p>
+<table class="tbl">
+<tr><th style="width:22%"></th><th style="width:39%">App-rendered · MCP Apps</th><th style="width:39%">Host-rendered · A2UI-style gen-UI</th></tr>
+<tr><td><b>What we ship</b></td><td>HTML/JS bundle in a sandboxed iframe</td><td>JSON UI description, drawn with the host’s components</td></tr>
+<tr><td><b>Brand &amp; control</b></td><td>High: our components, our design system</td><td>Low: host’s look, our structure</td></tr>
+<tr><td><b>Security</b></td><td>Sandbox, CSP, postMessage bridge</td><td>No code runs: safer by design</td></tr>
+<tr><td><b>Best for</b></td><td>Rich interaction, complex visualizations</td><td>Forms, cards, lists, quick confirmations</td></tr>
+</table>
+<p class="strip"><b>We’ll need both.</b> The guild standardizes both paths, so product teams don’t each pick one at random.</p>
+<aside>This is the dimension that changes distribution. Our product stops being only a destination; it becomes tools an agent calls, plus small UI moments in the conversation — a picker, a chart, an approval card. There are two rendering models. App-rendered, like MCP Apps: we ship our own bundle in a sandboxed iframe; high brand control, more security surface. Host-rendered, like A2UI: we send a declarative description and the host draws it; low control, safe by design. We’ll need both. Note: these specs and host support move fast — we verify current status before any decision record.</aside>
+</section></div><div class="frame"><section id="ui-in-ai-build" data-transition="fade">
+<p class="eyebrow">06 · UI in the AI</p>
+<h2>What the guild builds for it</h2>
+<div class="grid g2">
+<div class="card in" style="--i:0"><p class="tag">TEMPLATE</p><h3 class="ct">MCP App template</h3><p class="cb">Nx generator: server, tools and widget bundle that meet host rules (single file, CSP, size budget), plus a local host simulator.</p></div>
+<div class="card in" style="--i:1"><p class="tag">WITH DS TEAM</p><h3 class="ct">Embedded design system</h3><p class="cb">Compact density, no app chrome, inline, fullscreen and picture-in-picture modes. Host theme mapped onto our tokens.</p></div>
+<div class="card in" style="--i:2"><p class="tag">STANDARD</p><h3 class="ct">Tool &amp; widget contracts</h3><p class="cb">Tool descriptions are UX for the model. Naming, schemas, error shapes, model vs. UI content, widget state back to the model.</p></div>
+<div class="card in" style="--i:3"><p class="tag">CI</p><h3 class="ct">Gates for widgets</h3><p class="cb">Schema contract tests, tool-selection evals, visual regression across host themes, bundle, CSP and secret checks.</p></div>
+</div>
+<p class="strip"><b>Open decision:</b> widget framework. Full React or Angular in an iframe costs bundle size; lightweight builds or DS web components may be the better default.</p>
+<aside>Concretely, four things. An MCP App template — an Nx generator that scaffolds the server, tools and widget, already compliant with host constraints, with a local simulator so devs see what the host sees. An embedded mode of the design system, built by the DS team and integrated by us. A tool and widget contract standard — tool descriptions are effectively UX for the model. And CI gates for widgets. One open decision I want an RFC on: which framework widgets use. Full Angular in a small iframe is heavy.</aside>
+</section></div><div class="frame"><section id="core" class="dark" data-transition="fade">
+<p class="eyebrow">07 · Architecture</p>
+<h2>Headless core, many surfaces</h2>
+<p class="lede">One capability, written once, shipped everywhere users and agents meet us.</p>
+<div class="box core" style="left:128px; top:340px; width:560px; height:560px">
+<p class="tag" style="color:#DCE3FF">HEADLESS CORE</p>
+<p class="bt" style="margin-top:16px; font-size:40px">Domain logic, once</p>
+<p class="bb" style="margin-top:20px">API clients, validation, state rules, permissions. Framework-agnostic Nx libraries.</p>
+<p class="bb" style="margin-top:20px">Nx module boundaries enforce the split: tooling, not prose.</p>
+</div>
+<div class="box" style="left:1032px; top:340px; width:760px; height:120px"><p class="bt">Web app</p><p class="bb">React or Angular, from our templates</p></div>
+<div class="box" style="left:1032px; top:487px; width:760px; height:120px"><p class="bt">MCP App</p><p class="bb">Tools plus a widget bundle for AI hosts</p></div>
+<div class="box" style="left:1032px; top:633px; width:760px; height:120px"><p class="bt">Gen-UI payload</p><p class="bb">Declarative, from the DS component catalog</p></div>
+<div class="box" style="left:1032px; top:780px; width:760px; height:120px"><p class="bt">Site tools</p><p class="bb">WebMCP-style tools for in-browser agents</p></div>
+<x-connector x1="688" y1="620" x2="1032" y2="400" route="elbow" turn="h 50" head="end"></x-connector>
+<x-connector x1="688" y1="620" x2="1032" y2="547" route="elbow" turn="h 50" head="end"></x-connector>
+<x-connector x1="688" y1="620" x2="1032" y2="693" route="elbow" turn="h 50" head="end"></x-connector>
+<x-connector x1="688" y1="620" x2="1032" y2="840" route="elbow" turn="h 50" head="end"></x-connector>
+<aside>This is the single most important architectural decision for the next year. Keep domain logic — API clients, validation, rules, permissions — in framework-agnostic libraries. Every surface is then a thin adapter: the web app, an MCP App, a gen-UI payload, site tools for browser agents. If we don’t do this, every new surface is a rewrite. Nx gives us module boundary rules, so we enforce it in tooling. I’d like this as our first decision record.</aside>
+</section></div><div class="frame"><section id="owners" data-transition="fade">
+<p class="eyebrow">08 · Who owns what</p>
+<h2>Clear boundaries, no gaps</h2>
+<table class="tbl">
+<tr><th style="width:26%">Who</th><th style="width:74%">Owns</th></tr>
+<tr><td><b>Frontend guild</b></td><td>Standards, patterns, templates, CI direction, adapter libraries, MCP App template, frontend integration of all of the above</td></tr>
+<tr><td><b>Design system team</b></td><td>Components, wrappers, tokens, embedded mode, declarative catalog, breaking changes</td></tr>
+<tr><td><b>DevOps</b></td><td>Maintains CI, which the guild directs</td></tr>
+<tr><td><b>Platform / AI team</b></td><td>Models, AI gateway, cost, agent platform [confirm owner]</td></tr>
+<tr><td><b>Security &amp; legal</b></td><td>Agent action policy, approved AI hosts, sign-off before publishing to public app directories</td></tr>
+<tr><td><b>Product teams</b></td><td>Their own tools, widgets and AI features, built on our templates</td></tr>
+</table>
+<aside>Same model we use today, extended. We set standards and build the integration layer. The DS team owns components, tokens, and now the embedded mode and declarative catalog. DevOps maintains CI, we direct it. A platform or AI team owns models, gateway and cost — I still need to confirm who that is here. Security and legal own policy and host approval. Product teams own their own tools and widgets, built on our templates.</aside>
+</section></div><div class="frame"><section id="roadmap" data-transition="fade">
+<p class="eyebrow">09 · Roadmap</p>
+<h2>Three horizons</h2>
+<div class="grid g3">
+<div class="card hl in" style="--i:0"><p class="tag">NEXT QUARTER</p><h3 class="ct">Foundations</h3>
+<ul class="ul">
+<li>Agent context in all templates</li>
+<li>Generators audit, stricter CI gates</li>
+<li>Agent-executable migration tickets</li>
+<li>DS access over MCP, with DS team</li>
+<li>DR: headless core and Nx boundaries</li>
+<li>Tool-design standard, MCP App template prototype</li>
+</ul></div>
+<div class="card in" style="--i:1"><p class="tag">2–3 QUARTERS</p><h3 class="ct">Patterns &amp; pilots</h3>
+<ul class="ul">
+<li>AI UX pattern library, with UXI</li>
+<li>Gen-UI reference in React and Angular</li>
+<li>Agent-readability standard</li>
+<li>Embedded DS mode, host theming</li>
+<li>Pilot MCP App with one product team</li>
+<li>First template evals</li>
+</ul></div>
+<div class="card in" style="--i:2"><p class="tag">BEYOND</p><h3 class="ct">Scale</h3>
+<ul class="ul">
+<li>WebMCP pilot in one app</li>
+<li>Agents run routine migrations from tickets</li>
+<li>One capability across web, MCP App and gen-UI</li>
+<li>Host approval, internal app directory</li>
+<li>Guild docs served to agents</li>
+</ul></div>
+</div>
+<aside>Next quarter is foundations: agent context in every template, CI gates, migration tickets agents can run, DS access over MCP, the headless-core decision record and the tool-design standard with an MCP App prototype. Two to three quarters: patterns and pilots — the AI UX library with UXI, gen-UI reference code, the agent-readability standard, embedded DS mode, one real MCP App pilot, first evals. Beyond that: scale — WebMCP, agents running migrations, one capability on every surface, host approval, and our own docs served to agents.</aside>
+</section></div><div class="frame"><section id="ask" class="accent" data-transition="fade">
+<p class="eyebrow">10 · The ask</p>
+<h2>What I need from you</h2>
+<div class="rows">
+<div class="row in" style="--i:0"><p class="rn">01</p><p class="rt">Join the AI working group</p><p class="rd">3–4 people, part of your guild day. Brings RFCs to every biweekly meeting.</p></div>
+<div class="row in" style="--i:1"><p class="rn">02</p><p class="rt">Bring the first RFCs</p><p class="rd">Headless core and Nx boundaries · tool-design standard · widget framework.</p></div>
+<div class="row in" style="--i:2"><p class="rn">03</p><p class="rt">Volunteer a pilot</p><p class="rd">One product team for an MCP App, one for agent-ready templates.</p></div>
+<div class="row in" style="--i:3"><p class="rn">04</p><p class="rt">Designers: co-own the patterns</p><p class="rd">The AI UX pattern library is a UXI and engineering product, not an engineering one.</p></div>
+</div>
+<p class="lede" style="margin-top:40px">Next meeting, [date]: first RFCs on the table.</p>
+<aside>Four asks. First, I want an AI working group of three or four people spending part of their guild day on this — talk to me after. Second, the first three RFCs: headless core, tool design, widget framework. Third, I need two pilot teams. Fourth, to our designers: the AI UX patterns are yours as much as ours. Next meeting we put the first RFCs on the table. Questions?</aside>
+</section></div>
+</div><script>
+function fit(){document.querySelectorAll('.frame').forEach(f=>{f.firstElementChild.style.transform='scale('+f.clientWidth/1920+')'})}
+addEventListener('resize',fit);fit();
+</script></body></html>

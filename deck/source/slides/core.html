@@ -1,0 +1,20 @@
+<section id="core" class="dark" data-transition="fade">
+<p class="eyebrow">07 · Architecture</p>
+<h2>Headless core, many surfaces</h2>
+<p class="lede">One capability, written once, shipped everywhere users and agents meet us.</p>
+<div class="box core" style="left:128px; top:340px; width:560px; height:560px">
+<p class="tag" style="color:#DCE3FF">HEADLESS CORE</p>
+<p class="bt" style="margin-top:16px; font-size:40px">Domain logic, once</p>
+<p class="bb" style="margin-top:20px">API clients, validation, state rules, permissions. Framework-agnostic Nx libraries.</p>
+<p class="bb" style="margin-top:20px">Nx module boundaries enforce the split: tooling, not prose.</p>
+</div>
+<div class="box" style="left:1032px; top:340px; width:760px; height:120px"><p class="bt">Web app</p><p class="bb">React or Angular, from our templates</p></div>
+<div class="box" style="left:1032px; top:487px; width:760px; height:120px"><p class="bt">MCP App</p><p class="bb">Tools plus a widget bundle for AI hosts</p></div>
+<div class="box" style="left:1032px; top:633px; width:760px; height:120px"><p class="bt">Gen-UI payload</p><p class="bb">Declarative, from the DS component catalog</p></div>
+<div class="box" style="left:1032px; top:780px; width:760px; height:120px"><p class="bt">Site tools</p><p class="bb">WebMCP-style tools for in-browser agents</p></div>
+<x-connector x1="688" y1="620" x2="1032" y2="400" route="elbow" turn="h 50" head="end"></x-connector>
+<x-connector x1="688" y1="620" x2="1032" y2="547" route="elbow" turn="h 50" head="end"></x-connector>
+<x-connector x1="688" y1="620" x2="1032" y2="693" route="elbow" turn="h 50" head="end"></x-connector>
+<x-connector x1="688" y1="620" x2="1032" y2="840" route="elbow" turn="h 50" head="end"></x-connector>
+<aside>This is the single most important architectural decision for the next year. Keep domain logic — API clients, validation, rules, permissions — in framework-agnostic libraries. Every surface is then a thin adapter: the web app, an MCP App, a gen-UI payload, site tools for browser agents. If we don’t do this, every new surface is a rewrite. Nx gives us module boundary rules, so we enforce it in tooling. I’d like this as our first decision record.</aside>
+</section>

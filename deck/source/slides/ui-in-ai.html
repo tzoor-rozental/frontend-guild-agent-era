@@ -1,0 +1,14 @@
+<section id="ui-in-ai" data-transition="fade">
+<p class="eyebrow">06 · UI in the AI</p>
+<h2>Our product, inside someone else’s AI</h2>
+<p class="lede">Users will meet us in Claude, ChatGPT, Copilot and internal agents. Our app becomes tools, plus small UI moments in a conversation.</p>
+<table class="tbl">
+<tr><th style="width:22%"></th><th style="width:39%">App-rendered · MCP Apps</th><th style="width:39%">Host-rendered · A2UI-style gen-UI</th></tr>
+<tr><td><b>What we ship</b></td><td>HTML/JS bundle in a sandboxed iframe</td><td>JSON UI description, drawn with the host’s components</td></tr>
+<tr><td><b>Brand &amp; control</b></td><td>High: our components, our design system</td><td>Low: host’s look, our structure</td></tr>
+<tr><td><b>Security</b></td><td>Sandbox, CSP, postMessage bridge</td><td>No code runs: safer by design</td></tr>
+<tr><td><b>Best for</b></td><td>Rich interaction, complex visualizations</td><td>Forms, cards, lists, quick confirmations</td></tr>
+</table>
+<p class="strip"><b>We’ll need both.</b> The guild standardizes both paths, so product teams don’t each pick one at random.</p>
+<aside>This is the dimension that changes distribution. Our product stops being only a destination; it becomes tools an agent calls, plus small UI moments in the conversation — a picker, a chart, an approval card. There are two rendering models. App-rendered, like MCP Apps: we ship our own bundle in a sandboxed iframe; high brand control, more security surface. Host-rendered, like A2UI: we send a declarative description and the host draws it; low control, safe by design. We’ll need both. Note: these specs and host support move fast — we verify current status before any decision record.</aside>
+</section>

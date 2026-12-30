@@ -1,0 +1,14 @@
+<section id="build" data-transition="fade">
+<p class="eyebrow">03 · Agents build</p>
+<h2>Make our codebase agent-ready</h2>
+<div class="grid g3">
+<div class="card in" style="--i:0"><h3 class="ct">Agent context in every template</h3><p class="cb">AGENTS.md plus rules per stack: React, Angular, Nx, Node. Owned by the template owners.</p></div>
+<div class="card in" style="--i:1"><h3 class="ct">Generators are the agent’s API</h3><p class="cb">An Nx generator gives agents a deterministic path instead of improvising.</p></div>
+<div class="card in" style="--i:2"><h3 class="ct">Design system served to agents</h3><p class="cb">With the DS team: components, props and tokens over MCP, so agents use the DS.</p></div>
+<div class="card in" style="--i:3"><h3 class="ct">Stricter CI gates</h3><p class="cb">Types, a11y, bundle budgets, DS usage, coverage. More generated code, more pressure.</p></div>
+<div class="card in" style="--i:4"><h3 class="ct">Agent-executable migrations</h3><p class="cb">Tickets carry the codemod or nx migrate command, verification and “done”.</p></div>
+<div class="card in" style="--i:5"><h3 class="ct">Machine-readable decisions</h3><p class="cb">Decision record front matter: status, scope, enforcing tool. Agents read it; we audit.</p></div>
+</div>
+<p class="strip"><b>Measure it:</b> an eval suite of typical tasks (add a form, a route, use component X) run against our templates.</p>
+<aside>This is where we get the most value today. Every template ships agent context, maintained by its owner like any other file. Generators become the agent’s API — if a generator exists, agents use it. With the DS team, we serve components and tokens to agents so they don’t invent markup. CI gates get stricter, because volume goes up. Our migration tickets — which we already planned — get written so an agent can execute them. Decision records get structured front matter. And we measure: a small eval suite tells us, and leadership, how well agents work in our stack.</aside>
+</section>
